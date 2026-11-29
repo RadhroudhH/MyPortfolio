@@ -1,0 +1,278 @@
+{
+ "assets/media/brand/mrr-icon-180.png": [
+  180,
+  180
+ ],
+ "assets/media/brand/mrr-icon-180.webp": [
+  180,
+  180
+ ],
+ "assets/media/brand/mrr-icon-32.png": [
+  32,
+  32
+ ],
+ "assets/media/brand/mrr-icon-32.webp": [
+  32,
+  32
+ ],
+ "assets/media/brand/mrr-icon-512.png": [
+  512,
+  512
+ ],
+ "assets/media/brand/mrr-icon-512.webp": [
+  512,
+  512
+ ],
+ "assets/media/bubble-trouble/cover-1280.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/cover-640.webp": [
+  640,
+  360
+ ],
+ "assets/media/bubble-trouble/loop-poster.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/loop.mp4": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/still-1-1280.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/still-1-640.webp": [
+  640,
+  360
+ ],
+ "assets/media/bubble-trouble/still-2-1280.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/still-2-640.webp": [
+  640,
+  360
+ ],
+ "assets/media/bubble-trouble/still-3-1280.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/still-3-640.webp": [
+  640,
+  360
+ ],
+ "assets/media/bubble-trouble/still-4-1280.webp": [
+  1280,
+  720
+ ],
+ "assets/media/bubble-trouble/still-4-640.webp": [
+  640,
+  360
+ ],
+ "assets/media/counts-down/cover-1280.webp": [
+  1280,
+  716
+ ],
+ "assets/media/counts-down/cover-640.webp": [
+  640,
+  358
+ ],
+ "assets/media/counts-down/shot-1-1600.webp": [
+  1600,
+  902
+ ],
+ "assets/media/counts-down/shot-1-800.webp": [
+  800,
+  451
+ ],
+ "assets/media/counts-down/shot-2-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/counts-down/shot-2-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/counts-down/shot-3-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/counts-down/shot-3-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/counts-down/shot-4-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/counts-down/shot-4-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/neon-ghost-protocol/capsule-630.webp": [
+  630,
+  500
+ ],
+ "assets/media/neon-ghost-protocol/loop-portrait-poster.webp": [
+  540,
+  960
+ ],
+ "assets/media/neon-ghost-protocol/loop-portrait.mp4": [
+  540,
+  960
+ ],
+ "assets/media/neon-ghost-protocol/loop-wide-poster.webp": [
+  1000,
+  750
+ ],
+ "assets/media/neon-ghost-protocol/loop-wide.mp4": [
+  1000,
+  750
+ ],
+ "assets/media/neon-ghost-protocol/main-menu-542.webp": [
+  542,
+  921
+ ],
+ "assets/media/neon-ghost-protocol/shot-1-524.webp": [
+  524,
+  925
+ ],
+ "assets/media/neon-ghost-protocol/shot-2-527.webp": [
+  527,
+  925
+ ],
+ "assets/media/neon-ghost-protocol/shot-3-516.webp": [
+  516,
+  927
+ ],
+ "assets/media/neon-ghost-protocol/shot-4-523.webp": [
+  523,
+  929
+ ],
+ "assets/media/neon-ghost-protocol/shot-5-527.webp": [
+  527,
+  931
+ ],
+ "assets/media/renomals/shot-1-1280.webp": [
+  1280,
+  705
+ ],
+ "assets/media/renomals/shot-1-640.webp": [
+  640,
+  353
+ ],
+ "assets/media/renomals/shot-2-1056.webp": [
+  1056,
+  740
+ ],
+ "assets/media/renomals/shot-2-640.webp": [
+  640,
+  448
+ ],
+ "assets/media/tomte-town/can-brute-1200.webp": [
+  1200,
+  900
+ ],
+ "assets/media/tomte-town/can-brute-600.webp": [
+  600,
+  450
+ ],
+ "assets/media/tomte-town/cast-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/cast-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-1-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-1-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-2-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-2-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-3-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-3-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-4-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-4-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-5-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-5-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-6-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-6-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/intro-7-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/tomte-town/intro-7-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/tomte-town/resources-1536.webp": [
+  1536,
+  1024
+ ],
+ "assets/media/tomte-town/resources-800.webp": [
+  800,
+  533
+ ],
+ "assets/media/ville-tunisienne/debug-graphs-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/ville-tunisienne/debug-graphs-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/ville-tunisienne/traffic-light-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/ville-tunisienne/traffic-light-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/wear/cover-480.webp": [
+  480,
+  270
+ ],
+ "assets/media/wear/cover-929.webp": [
+  929,
+  522
+ ]
+}
