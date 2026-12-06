@@ -52,8 +52,13 @@ IMAGES = [
     ("tomte-town", "resources", GAMEDEV / "Game Jams/Procrastinators/Assets Used/Des matières brutes aux ressources.png", [800, 1536]),
     ("tomte-town", "cast", IMG / "TomteTown/cast.png", [800, 1600]),  # built by tools/tomte_cast.py
     ("tomte-town", "can-brute", GAMEDEV / "Game Jams/Procrastinators/Assets Used/CanBruteFrontNew.jpeg", [600, 1200]),
-    ("ville-tunisienne", "debug-graphs", D / "School/FAC/Actual 9raya/Ajlani/Ajlani/ONSR-Jeu-Routiere/docs/charts/graphe_en_jeu.png", [800, 1600]),
-    ("ville-tunisienne", "traffic-light", D / "School/FAC/Actual 9raya/Ajlani/Ajlani/ONSR-Jeu-Routiere/docs/charts/feux_lisibles.png", [800, 1600]),
+    ("petit-conducteur", "car", IMG / "Petit Conducteur/car.png", [800, 1155]),
+    ("petit-conducteur", "debug-graphs", D / "School/FAC/Actual 9raya/Ajlani/Ajlani/ONSR-Jeu-Routiere/docs/charts/graphe_en_jeu.png", [800, 1600]),
+    ("petit-conducteur", "traffic-light", D / "School/FAC/Actual 9raya/Ajlani/Ajlani/ONSR-Jeu-Routiere/docs/charts/feux_lisibles.png", [800, 1600]),
+    ("petit-conducteur", "level-plan", IMG / "Petit Conducteur/plan_niveau.png", [1000, 2000]),
+    ("petit-conducteur", "board-dangers", IMG / "Petit Conducteur/planche_dangers.png", [1000, 2000]),
+    ("petit-conducteur", "board-hero", IMG / "Petit Conducteur/planche_heros.png", [1000, 2000]),
+    ("petit-conducteur", "board-menus", IMG / "Petit Conducteur/planche_menu.png", [1000, 2000]),
     ("renomals", "shot-1", GAMEDEV / "Marketing/Renomals/Screenshots/Capture d'écran 2026-05-17 220235.png", [640, 1280]),
     ("renomals", "shot-2", GAMEDEV / "Marketing/Renomals/Screenshots/Capture d'écran 2026-05-17 220103.png", [640, 1056]),
 ]

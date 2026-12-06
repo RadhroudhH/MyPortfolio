@@ -31,6 +31,17 @@ def e(s):
     return escape(str(s), quote=True)
 
 
+def meta(parts, cls="meta"):
+    """A row of short facts. Items are separated by spacing and a hairline in CSS, not by a glyph."""
+    if isinstance(parts, str):
+        parts = [parts]
+    return f'<span class="{cls}">' + "".join(f"<span>{e(x)}</span>" for x in parts) + "</span>"
+
+
+def plain(parts):
+    return ", ".join(parts) if not isinstance(parts, str) else parts
+
+
 def mint(title, part):
     """Exactly one mint glyph or word per headline (the MRR monogram rule)."""
     i = title.find(part)
@@ -155,19 +166,18 @@ def head(title, desc, path, pre, og, jsonld, home=False):
 """
 
 
-def header(pre, home):
+def header(pre, home, current=""):
     h = "" if home else pre
-    links = [("Work", f"{h}#work"), ("Systems", f"{h}#systems"), ("Jams", f"{h}#jams"), ("About", f"{h}#about")]
-    items = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links)
-    return f"""<header class="site-header">
+    links = [("Work", f"{h}#work"), ("Systems", f"{h}#systems"), ("Jams", f"{h}#jams"), ("About", f"{h}#about"), ("Contact", f"{h}#contact")]
+    items = "".join(f'<li><a href="{u}"{' aria-current="page"' if t == current else ""}>{t}</a></li>' for t, u in links)
+    return f"""<header class="site-header{' is-home' if home else ''}">
 <div class="wrap header-inner">
 <a class="brand" href="{pre or './'}" aria-label="{e(C.PERSON['brand'])}, home">
 <img src="{pre}assets/media/brand/mrr-icon-180.webp" width="32" height="32" alt="">
-<span class="brand-name">Radh<span class="m">M</span>akesGames</span></a>
+<span class="brand-name"><span class="m">R</span>adhMakesGames</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="site-nav" id="site-nav" aria-label="Primary">
-<ul class="nav-list">{items}
-<li><a class="btn btn-primary nav-cta" href="{h}#contact">Contact me</a></li></ul>
+<ul class="nav-list">{items}</ul>
 </nav>
 </div>
 </header>
@@ -178,7 +188,7 @@ def footer(pre):
     links = "".join(f'<a class="tlink" href="{u}" rel="me noopener" target="_blank">{e(t)} {OUT_ARROW}</a>' for t, u in C.PERSON["links"])
     return f"""<footer class="site-footer">
 <div class="wrap footer-inner">
-<p class="small muted">© {date.today().year} {e(C.PERSON['name'])} · <a class="tlink" href="mailto:{C.PERSON['email']}">{C.PERSON['email']}</a></p>
+<p class="footer-id small muted"><span>© {date.today().year} {e(C.PERSON['name'])}</span><a class="tlink" href="mailto:{C.PERSON['email']}">{C.PERSON['email']}</a></p>
 <div class="footer-links">{links}<a class="tlink" href="{pre}{C.PERSON['cv']}">CV (PDF)</a></div>
 </div>
 </footer>
@@ -206,7 +216,7 @@ INTRO = """<div class="intro" id="intro" role="dialog" aria-modal="true" aria-la
 <button class="tv-screen" type="button">
 <canvas class="tv-noise" width="160" height="120" aria-hidden="true"></canvas>
 <span class="tv-ui">
-<span class="tv-ch" aria-hidden="true">CH 01 · RMG</span>
+<span class="tv-ch" aria-hidden="true">CH 01</span>
 <span class="tv-title" id="intro-title">Press start</span>
 <span class="tv-hint"><span class="hint-fine">Click the screen</span><span class="hint-touch">Tap the screen</span></span>
 </span>
@@ -215,7 +225,7 @@ INTRO = """<div class="intro" id="intro" role="dialog" aria-modal="true" aria-la
 </div>
 <div class="tv-feet" aria-hidden="true"></div>
 </div>
-<p class="intro-caption label">Mohamed Radhi Reychico · Unity game developer</p>
+<p class="intro-caption label">Radhi Reychico, Unity game developer</p>
 </div>
 <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
 </div>
@@ -228,21 +238,19 @@ def page_home():
     links = "".join(f'<a class="btn btn-secondary" href="{u}" target="_blank" rel="noopener">{e(t)} {OUT_ARROW}</a>' for t, u in feat["links"])
 
     hero = f"""<section class="hero" aria-labelledby="hero-title">
-<div class="hero-bg" aria-hidden="true"><span class="hero-cell"></span></div>
+<div class="hero-bg" aria-hidden="true"></div>
 <div class="wrap hero-inner">
-<p class="label hero-kicker">{e(C.PERSON['brand'])} · Unity &amp; C# · Tunisia</p>
-<h1 class="hero-name" id="hero-title" tabindex="-1"><span>Mohamed <span class="m">R</span>adhi</span> <span>Reychico</span></h1>
+<p class="label hero-kicker">{meta([C.PERSON['brand'], "Unity & C#", "Tunisia"])}</p>
+<h1 class="hero-name" id="hero-title" tabindex="-1"><span><span class="m">R</span>adhi</span> <span>Reychico</span></h1>
 <p class="lead hero-lead">I build gameplay systems and complete games in Unity: award-winning jam entries, AI-driven educational games and a solo cyberpunk tower defense for Android.</p>
 <div class="btn-row">
-<a class="btn btn-primary" href="#work">Explore my work {ARROW}</a>
-<a class="btn btn-secondary" href="#contact">Contact me</a>
+<a class="btn btn-primary btn-lg" href="#work">Explore my work {ARROW}</a>
 </div>
 <ul class="proof" aria-label="Recognition">
-<li><strong>2nd</strong><span class="small muted">Global Game Jam 2026<br>Tunisia site · Wear</span></li>
-<li><strong>3rd</strong><span class="small muted">Global Game Jam 2025<br>Tunisia site · Bubble Trouble</span></li>
+<li><strong>2nd</strong><span class="small muted">Global Game Jam 2026<br>Wear, Tunisia site</span></li>
+<li><strong>3rd</strong><span class="small muted">Global Game Jam 2025<br>Bubble Trouble, Tunisia site</span></li>
 </ul>
 </div>
-<a class="scroll-cue label" href="#work">Scroll to the games <span aria-hidden="true">↓</span></a>
 </section>"""
 
     h = feat["hero"]
@@ -255,7 +263,7 @@ def page_home():
 <div class="frame ratio-9x16">{img(h["images"][0][0], h["images"][0][1], pre, "(min-width: 1000px) 22vw, 46vw")}</div>
 </div>
 <div class="feature-body">
-<p class="index">01 · Featured</p>
+<p class="card-meta"><span class="index">01</span>{meta(["Featured", *feat["kind"]])}</p>
 <h3 class="h1" id="feat-title">{wbr(mint(feat["title"], feat["mint"]))}</h3>
 <p class="lead">{e(feat["summary"])} {e(feat["card"])}</p>
 {specs([r for r in feat["specs"] if r[0] in ("Platform", "My role", "Status")])}
@@ -275,7 +283,7 @@ def page_home():
 <p class="index" aria-hidden="true">{i:02d}</p>
 <div>
 <h3 class="h3">{e(s["title"])}</h3>
-<p class="muted" style="margin-top:.75rem">{e(s["text"])}</p>
+<p class="muted system-text">{e(s["text"])}</p>
 <a class="tlink" href="projects/{s['project']}/">From {wbr(e(BY_SLUG[s['project']]['title']))} {ARROW}</a>
 </div>
 {system_visual(s, pre)}
@@ -285,7 +293,7 @@ def page_home():
 <div class="wrap">
 {section_head("Skills, shown", 'Systems I\'ve <span class="m">made</span>', "systems-title", "Not a list of buzzwords: each of these is a system you can see working in one of my games.")}
 <ol class="systems">{systems}</ol>
-<p class="label" style="margin-top:var(--space-4)">Toolbox</p>
+<p class="label toolbox-label">Toolbox</p>
 <ul class="toolbelt" aria-label="Tools I use">{tools}</ul>
 </div>
 </section>"""
@@ -304,7 +312,7 @@ def page_home():
 <ul class="jams">{jams}</ul>
 <figure>
 <div class="frame ratio-16x9">{img(wear_img, wear_alt, pre, "(min-width: 1000px) 32vw, 100vw")}</div>
-<figcaption class="caption"><strong style="color:var(--text)">Wear · 2nd place.</strong> {e(C.WEAR["text"])}</figcaption>
+<figcaption class="caption"><strong class="caption-title">Wear, 2nd place.</strong> {e(C.WEAR["text"])}</figcaption>
 </figure>
 </div>
 </div>
@@ -326,7 +334,7 @@ def page_home():
 <div>
 <div class="prose">{about}</div>
 <ul class="facts">{facts}</ul>
-<div class="btn-row" style="margin-top:var(--space-4)"><a class="btn btn-secondary" href="{C.PERSON['cv']}">Download my CV (PDF) {ARROW}</a></div>
+<div class="btn-row block-gap"><a class="btn btn-secondary" href="{C.PERSON['cv']}">Download my CV (PDF) {ARROW}</a></div>
 </div>
 </div>
 </section>"""
@@ -337,23 +345,23 @@ def page_home():
 <div>
 <p class="label">Contact</p>
 <h2 class="h2" id="contact-title">Got a game to <span class="m">build</span>?</h2>
-<p class="muted" style="margin-top:var(--space-3);max-width:42ch">I'm open to gameplay programming and game design roles, jam teams and small Unity freelance jobs. Email is the fastest way to reach me.</p>
+<p class="muted contact-text">I'm open to gameplay programming and game design roles, jam teams and small Unity freelance jobs. Email is the fastest way to reach me.</p>
 </div>
 <div>
 <a class="email-big" href="mailto:{C.PERSON['email']}">{C.PERSON['email']}</a>
-<div class="channels" style="margin-top:var(--space-4)">{chans}<a href="{C.PERSON['cv']}">CV (PDF) {ARROW}</a></div>
+<div class="channels block-gap">{chans}<a href="{C.PERSON['cv']}">CV (PDF) {ARROW}</a></div>
 </div>
 </div>
 </section>"""
 
-    desc = ("Portfolio of Mohamed Radhi Reychico (RadhMakesGames), a Unity and C# game developer from Tunisia: "
+    desc = ("Portfolio of Radhi Reychico (RadhMakesGames), a Unity and C# game developer from Tunisia: "
             "Global Game Jam Tunisia 2nd place 2026 and 3rd place 2025, a solo Android tower defense, and gameplay and AI case studies.")
     og = og_image("home", "neon-ghost-protocol/loop-wide-poster")
     jsonld = {"@context": "https://schema.org", "@type": "Person", "name": C.PERSON["name"], "alternateName": C.PERSON["brand"],
               "jobTitle": C.PERSON["role"], "url": C.SITE_URL, "email": "mailto:" + C.PERSON["email"],
               "sameAs": [u for _, u in C.PERSON["links"]], "address": {"@type": "PostalAddress", "addressCountry": "TN"}}
-    html = (head(f"{C.PERSON['name']} · Unity game developer & game designer", desc, "", pre, og, jsonld, home=True)
-            + INTRO + header(pre, True) + '<main id="main">' + hero + feature + systems_sec + jams_sec + archive_sec
+    html = (head(f"{C.PERSON['name']}, Unity game developer and game designer", desc, "", pre, og, jsonld, home=True)
+            + INTRO + hero + header(pre, True) + '<main id="main">' + feature + systems_sec + jams_sec + archive_sec
             + about_sec + contact_sec + "</main>" + footer(pre))
     html = html.replace('<script>document.documentElement.classList.add("js")</script>',
         '<script>document.documentElement.classList.add("js");'
@@ -379,7 +387,7 @@ def work_card(p, n, pre):
     badge = f'<span class="badge">{e(p["badge"])}</span>' if p.get("badge") else ""
     return f"""<article class="work-card">
 <div class="frame ratio-16x9 vt-cover"{vt_style("cover-" + p["slug"])}>{img(key, alt, pre, "(min-width: 800px) 46vw, 100vw")}</div>
-<div class="meta"><span class="index">{n:02d}</span><span class="label">{e(p["kind"])}</span>{badge}</div>
+<p class="card-meta"><span class="index">{n:02d}</span>{meta(p["kind"])}{badge}</p>
 <h3 class="h2"><a href="projects/{p['slug']}/">{mint(p["title"], p["mint"])}</a></h3>
 <p class="muted">{e(p["card"])}</p>
 <span class="cta" aria-hidden="true">Read the case study {ARROW}</span>
@@ -389,10 +397,10 @@ def work_card(p, n, pre):
 def archive_item(a, pre):
     pts = "".join(f"<li>{e(x)}</li>" for x in a["points"])
     imgs = "".join(f'<div class="frame ratio-16x9">{img(k, alt, pre, "(min-width: 800px) 22vw, 100vw")}</div>' for k, alt in a.get("images", []))
-    media = f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">{imgs}</div>' if imgs else ""
+    media = f'<div class="archive-media">{imgs}</div>' if imgs else ""
     text = f'<div class="prose"><p>{e(a["text"])}</p>{f"<ul>{pts}</ul>" if pts else ""}</div>'
     return f"""<details>
-<summary><span class="archive-title">{e(a["title"])}</span><span class="archive-meta small muted">{e(a["meta"])}</span></summary>
+<summary><span class="archive-title">{e(a["title"])}</span>{meta(a["meta"], "meta archive-meta")}</summary>
 <div class="archive-body">{media}{text}</div>
 </details>"""
 
@@ -417,7 +425,7 @@ def render_blocks(blocks):
                             f'<p><span class="label">What I did</span>{e(b[2])}</p></div>')
     if problems:
         out.append('<div class="points">' + "".join(problems) + "</div>")
-    return '<div style="display:grid;gap:var(--space-3)">' + "".join(out) + "</div>"
+    return '<div class="blocks">' + "".join(out) + "</div>"
 
 
 def page_case(p, idx):
@@ -446,12 +454,15 @@ def page_case(p, idx):
     secs = "".join(f'<section aria-labelledby="s{i}"><h2 class="h3" id="s{i}">{e(t)}</h2>{render_blocks(b)}</section>'
                    for i, (t, b) in enumerate(p["sections"]))
     g = p["gallery"]
-    gal_items = "".join(
-        f'<figure{" class=" + chr(34) + "wide" + chr(34) if (not g["portrait"] and i == 0) else ""}>'
-        f'<a href="{pre}{largest(k)}" aria-label="Open full-size image: {e(cap)}">'
-        f'<div class="frame {"ratio-9x16" if g["portrait"] else "ratio-16x9"}">{img(k, cap, pre, "(min-width: 1000px) 30vw, (min-width: 700px) 45vw, 100vw")}</div></a>'
-        f'<figcaption class="caption">{e(cap)}</figcaption></figure>'
-        for i, (k, cap) in enumerate(g["items"]))
+    def gal_item(i, k, cap, fit=""):
+        # "natural" = boards and diagrams with text: shown whole, never cropped to a ratio
+        ratio = "" if fit == "natural" else ("ratio-9x16" if g["portrait"] else "ratio-16x9")
+        wide = (not g["portrait"] and i == 0) or fit == "natural"
+        return (f'<figure{" class=" + chr(34) + "wide" + chr(34) if wide else ""}>'
+                f'<a href="{pre}{largest(k)}" aria-label="Open full-size image: {e(cap)}">'
+                f'<div class="frame {ratio}">{img(k, cap, pre, "(min-width: 1000px) 60vw, 100vw" if wide else "(min-width: 1000px) 30vw, (min-width: 700px) 45vw, 100vw")}</div></a>'
+                f'<figcaption class="caption">{e(cap)}</figcaption></figure>')
+    gal_items = "".join(gal_item(i, *item) for i, item in enumerate(g["items"]))
     gallery = (f'<section aria-labelledby="gal"><h2 class="h3" id="gal">Screens and footage</h2>'
                f'<div class="gallery{" portrait" if g["portrait"] else ""}">{gal_items}</div></section>')
     credits = f'<section aria-labelledby="cred"><h2 class="h3" id="cred">Credits</h2><p class="credit-note">{e(p["credits"])}</p></section>' if p.get("credits") else ""
@@ -464,10 +475,10 @@ def page_case(p, idx):
 {"" if head_media else hero}
 <div class="cs-head{' has-media' if head_media else ''}">
 <div class="cs-head-text">
-<p class="label">{e(p["kind"])}</p>
+<p class="label">{meta(p["kind"])}</p>
 <h1 class="h1">{wbr(mint(p["title"], p["mint"]))}</h1>
 {badge}
-<p class="lead" style="max-width:52ch">{e(p["summary"])}</p>
+<p class="lead">{e(p["summary"])}</p>
 {head_links}
 </div>
 {head_media}
@@ -495,11 +506,11 @@ def page_case(p, idx):
               "genre": dict(p["specs"]).get("Genre", ""), "gamePlatform": platform, "url": f"{C.SITE_URL}projects/{slug}/",
               "author": {"@type": "Person", "name": C.PERSON["name"], "url": C.SITE_URL}}
     og = og_image(slug, p["cover"][0])
-    title = f'{p["title"]}: case study · {C.PERSON["name"]}'
-    desc = f'{p["summary"]} {p["kind"]}.'
+    title = f'{p["title"]}: case study by {C.PERSON["name"]}'
+    desc = f'{p["summary"]} {plain(p["kind"])}.'
     out = ROOT / "projects" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(head(title, desc, f"projects/{slug}/", pre, og, jsonld) + header(pre, False) + body + footer(pre), encoding="utf-8")
+    out.write_text(head(title, desc, f"projects/{slug}/", pre, og, jsonld) + header(pre, False, "Work") + body + footer(pre), encoding="utf-8")
 
 
 def page_404():
@@ -510,7 +521,7 @@ def page_404():
 <p class="lead">This page doesn't exist, or it moved when the portfolio was rebuilt.</p>
 <div class="btn-row"><a class="btn btn-primary" href="{pre}">Back to the homepage {ARROW}</a><a class="btn btn-secondary" href="{pre}#work">See my work</a></div>
 </main>"""
-    html = head(f"Page not found · {C.PERSON['brand']}", "This page doesn't exist.", "404.html", pre, "assets/og/home.jpg",
+    html = head(f"Page not found, {C.PERSON['brand']}", "This page doesn't exist.", "404.html", pre, "assets/og/home.jpg",
                 {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"})
     html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"')
     (ROOT / "404.html").write_text(html + header(pre, False) + body + footer(pre), encoding="utf-8")

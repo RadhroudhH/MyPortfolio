@@ -11,7 +11,7 @@ Media keys point at assets/media/<key>-<width>.webp (images) or <key>.mp4 (video
 SITE_URL = "https://radhroudhh.github.io/MyPortfolio/"  # change if the site moves to a custom domain
 
 PERSON = {
-    "name": "Mohamed Radhi Reychico",
+    "name": "Radhi Reychico",
     "brand": "RadhMakesGames",
     "role": "Unity game developer & game designer",
     "email": "radhireych6@gmail.com",
@@ -31,7 +31,7 @@ CASE_STUDIES = [
         "slug": "neon-ghost-protocol",
         "title": "NEON://GHOST_PROTOCOL",
         "mint": "GHOST",
-        "kind": "Solo project · Mobile",
+        "kind": ["Solo project", "Mobile"],
         "summary": "A cyberpunk tower defense for Android that I design, program and balance on my own.",
         "card": "Three turrets with six upgrade tiers each, Hacker enemies that hijack your turrets mid-fight, and soul orbs you tap before the dead respawn.",
         "specs": [
@@ -100,8 +100,8 @@ CASE_STUDIES = [
         "slug": "bubble-trouble",
         "title": "Bubble Trouble",
         "mint": "B",
-        "kind": "Global Game Jam 2025 · Team of 3",
-        "badge": "3rd place · GGJ Tunisia",
+        "kind": ["Global Game Jam 2025", "Team of 3"],
+        "badge": "3rd place, GGJ Tunisia",
         "summary": "A first-person puzzle game in a contaminated soap factory, made in 48 hours.",
         "card": "Find the secret code that shuts down an overloading generator before the timer runs out, using a gun that fires three kinds of soap.",
         "specs": [
@@ -110,7 +110,7 @@ CASE_STUDIES = [
             ("Engine", "Unity, C#"),
             ("Event", "Global Game Jam 2025, theme “Bubbles”"),
             ("Duration", "48 hours"),
-            ("Team", "The hoLOGraphics: Mohamed Radhi Reychico, Mohamed Yassine Jelassi, Hela Ayadi"),
+            ("Team", "The hoLOGraphics: Radhi Reychico, Yassine Jelassi, Hela Ayadi"),
             ("My role", "Game design, Unity programming, UI"),
             ("Result", "3rd place, Tunisia site"),
         ],
@@ -163,7 +163,7 @@ CASE_STUDIES = [
         "slug": "counts-down",
         "title": "Count's Down",
         "mint": "C",
-        "kind": "GMTK Game Jam 2026 · Solo",
+        "kind": ["GMTK Game Jam 2026", "Solo"],
         "summary": "A roguelike FPS where your gun counts down from nine, and so does everything you kill.",
         "card": "Freeze enemies mid-count with seeds, draft a new chamber rule between waves and survive a boss fight. Code, level design, audio and music by me.",
         "specs": [
@@ -219,7 +219,7 @@ CASE_STUDIES = [
         "slug": "tomte-town",
         "title": "Tomte Town",
         "mint": "T",
-        "kind": "Green Hackathon 2026 · Team lead, team of 5",
+        "kind": ["Green Hackathon 2026", "Team lead, team of 5"],
         "summary": "A cosy city-builder by day and a tower defense by night, for Android, with online co-op.",
         "card": "Swedish house gnomes defend a village on an abandoned Tunisian construction site from living trash, then recycle it into buildings. I led the team and built the core game.",
         "specs": [
@@ -285,10 +285,10 @@ CASE_STUDIES = [
         "credits": "Intro illustrations, character art and story were made by the team. Free asset packs: BrokenVector LowPolyTreePack, LowpolyTexturesPack, Free Icon Pack.",
     },
     {
-        "slug": "ville-tunisienne",
-        "title": "Ville Tunisienne",
-        "mint": "V",
-        "kind": "ONSR road-safety game · School project",
+        "slug": "petit-conducteur",
+        "title": "Petit Conducteur",
+        "mint": "P",
+        "kind": ["ONSR road-safety game", "School project"],
         "summary": "A 3D driving game that teaches road safety to children aged 5 to 9, run by a utility-AI scenario director.",
         "card": "Made with Tunisia's National Road Safety Observatory (ONSR). A utility-AI director watches how the child drives and picks the next situation: a child crossing, a car running a red light, an ambulance.",
         "specs": [
@@ -303,8 +303,8 @@ CASE_STUDIES = [
             ("Status", "In development. Working Android test build."),
         ],
         "links": [],
-        "hero": {"type": "image", "image": "ville-tunisienne/traffic-light", "alt": "Ville Tunisienne: the player's red car waits at a traffic light, with hearts, the speedometer and the Go and Stop pedals on screen"},
-        "cover": ("ville-tunisienne/traffic-light", "Ville Tunisienne: a red car waiting at a traffic light in a white and blue Tunisian street"),
+        "hero": {"type": "image"},
+        "cover": ("petit-conducteur/car", "Petit Conducteur: the player's little red car driving through a white and blue Tunisian street"),
         "sections": [
             ("The game", [
                 ("p", "Children drive a small car through a low-poly Tunisian town inspired by Sidi Bou Said: traffic lights, STOP signs, pedestrians, speed, keeping right, the seatbelt, the horn and making way for an ambulance."),
@@ -327,6 +327,13 @@ CASE_STUDIES = [
                     "A three-level <strong>debug overlay</strong> (U key, or three fingers on the tablet) shows behaviour text, live utility graphs read from the tree, and “test this event here” buttons that explain why a scenario can't fire.",
                 ]),
             ]),
+            ("Designing the first level", [
+                ("p", "Level 1 (“Rules”) is a 450 × 450 m town seen from above. The suggested route runs from a start in the south-west to a finish ring in the north-east, past five traffic-light crossroads, STOP signs, pedestrian crossings and a school zone where you slow down."),
+                ("ul", [
+                    "Five danger zones are placed along the route: a child stepping out between parked cars, a right turn where a child may cross, a crossroads where a car may run the red light, a crossing where a pedestrian walks on red, and a car ahead that brakes if you follow too closely.",
+                    "No violent scenes: every danger is a situation to recognise, never a crash to watch.",
+                ]),
+            ]),
             ("The rest of the town", [
                 ("ul", [
                     "Traffic cars, pedestrians and a Vespa rider each run their own behaviour tree. The rider uses two-bone IK and leans into turns.",
@@ -342,8 +349,12 @@ CASE_STUDIES = [
             ]),
         ],
         "gallery": {"portrait": False, "items": [
-            ("ville-tunisienne/debug-graphs", "Debug overlay: live utility scores for every scenario, drawn in game"),
-            ("ville-tunisienne/traffic-light", "A red light: the child has to stop with the Stop pedal"),
+            ("petit-conducteur/level-plan", "Level 1 plan: the suggested route, the five traffic-light crossroads, the school zone and the five danger zones (design board, in French)", "natural"),
+            ("petit-conducteur/board-dangers", "The dangers and obstacles in the game: traffic lights, a Tunisian STOP sign, a child between parked cars, a pedestrian crossing, the ambulance and the school zone", "natural"),
+            ("petit-conducteur/board-hero", "The little red car: the seatbelt mini-game before driving, and the four controls (go, brake, reverse, horn)", "natural"),
+            ("petit-conducteur/board-menus", "The menus: a text-free home screen for the child and Arabic settings for the adult", "natural"),
+            ("petit-conducteur/debug-graphs", "Debug overlay: live utility scores for every scenario, drawn in game"),
+            ("petit-conducteur/traffic-light", "A red light: the child has to stop with the Stop pedal"),
         ]},
     },
 ]
@@ -353,8 +364,8 @@ SYSTEMS = [
     {
         "title": "Utility AI scenario director",
         "text": "Scores seven traffic situations from response curves applied to how a child drives, and picks the next lesson. Includes a live debug overlay that explains every decision.",
-        "project": "ville-tunisienne",
-        "image": ("ville-tunisienne/debug-graphs", "In-game debug overlay with live utility graphs"),
+        "project": "petit-conducteur",
+        "image": ("petit-conducteur/debug-graphs", "In-game debug overlay with live utility graphs"),
     },
     {
         "title": "Data-driven tower defense",
@@ -388,9 +399,9 @@ JAMS = [
     ("2026", "Green Hackathon (Swedish-Tunisian)", "Tomte Town", "tomte-town", "Team lead"),
     ("2026", "GMTK Game Jam", "Count's Down", "counts-down", "Solo"),
     ("2026", "Game Jam Plus", "Amiss", None, "Team"),
-    ("2026", "Global Game Jam · Tunisia", "Wear", None, "2nd place"),
+    ("2026", "Global Game Jam, Tunisia site", "Wear", None, "2nd place"),
     ("2025", "SICCA Game Jam", "Remains of a Legend", None, "Finished"),
-    ("2025", "Global Game Jam · Tunisia", "Bubble Trouble", "bubble-trouble", "3rd place"),
+    ("2025", "Global Game Jam, Tunisia site", "Bubble Trouble", "bubble-trouble", "3rd place"),
 ]
 
 WEAR = {
@@ -402,7 +413,7 @@ WEAR = {
 ARCHIVE = [
     {
         "title": "Amiss",
-        "meta": "Game Jam Plus 2026 · 2.5D horror visual novel · Team",
+        "meta": ["Game Jam Plus 2026", "2.5D horror visual novel", "Team"],
         "text": "A sleepover at an old friend's house turns into a night chase through the house. I co-programmed it (43 of the project's 100 commits).",
         "points": [
             "Voxel and low-poly rooms with billboarded pixel-art sprites in five directions.",
@@ -413,19 +424,19 @@ ARCHIVE = [
     },
     {
         "title": "VR Hangout",
-        "meta": "Class project · 2026 · Multiplayer VR",
+        "meta": ["Class project", "2026", "Multiplayer VR"],
         "text": "A multiplayer VR social space with crossplay, account login, an in-world web browser and hats-and-glasses avatar customisation. It's where I learned Unity multiplayer: keeping players and their customisation in sync.",
         "points": [],
     },
     {
         "title": "Street Dash",
-        "meta": "Freelance · 2026 · Lane runner · Solo",
+        "meta": ["Freelance", "2026", "Lane runner", "Solo"],
         "text": "My first paid job: a lane runner through a low-poly city, with sound effects and level-to-level progression, written to a brief that only allowed beginner-level Unity code.",
         "points": [],
     },
     {
         "title": "Renomals",
-        "meta": "Class project · VR",
+        "meta": ["Class project", "VR"],
         "text": "A VR game where you renovate a house for animal clients and unlock furniture as they come to trust you. It was designed as a low-pressure space for autistic players to practise social interaction.",
         "points": [],
         "images": [("renomals/shot-1", "Renomals in VR: an animal client in an apron talks to the player"),
@@ -433,56 +444,56 @@ ARCHIVE = [
     },
     {
         "title": "Mindfield",
-        "meta": "Class project · SDG 3 (mental health) · Narrative",
+        "meta": ["Class project", "SDG 3 (mental health)", "Narrative"],
         "text": "Explore a surreal version of your own mind, collect memory fragments and sneak past enemies that stand for intrusive thoughts. The level itself tells the story, without exposition.",
         "points": [],
     },
     {
         "title": "Remains of a Legend",
-        "meta": "SICCA Game Jam 2025 · Story prototype",
+        "meta": ["SICCA Game Jam 2025", "Story prototype"],
         "text": "A low-poly story prototype where the environment hints at a much older history.",
         "points": [],
     },
     {
         "title": "Escape The Rooms",
-        "meta": "Personal · Procedural horror",
+        "meta": ["Personal", "Procedural horror"],
         "text": "A backrooms-style game where rooms and corridors are generated at runtime from modular pieces, with rules that prevent dead ends and unreachable areas.",
         "points": [],
     },
     {
         "title": "Shadow Caster",
-        "meta": "Personal · Endless runner",
+        "meta": ["Personal", "Endless runner"],
         "text": "A dino-runner with its own twist on the formula, made to practise tight, responsive controls.",
         "points": [],
     },
     {
         "title": "2D Roguelike Dungeon Generator",
-        "meta": "Personal · Tool",
+        "meta": ["Personal", "Tool"],
         "text": "Generates connected rooms and corridors and guarantees every layout can be fully explored.",
         "points": [],
     },
     {
         "title": "2D Assetless Platformer",
-        "meta": "Personal · Mechanics prototype",
+        "meta": ["Personal", "Mechanics prototype"],
         "text": "A wall-dash and a time rewind working together, with the state handling needed when you rewind through a dash.",
         "points": [],
     },
     {
         "title": "Space Invaders recreation",
-        "meta": "Personal · Learning project",
+        "meta": ["Personal", "Learning project"],
         "text": "The classic formula rebuilt to practise object pooling and input handling.",
         "points": [],
     },
     {
         "title": "Mobile Quiz Game",
-        "meta": "Personal · Prototype",
+        "meta": ["Personal", "Prototype"],
         "text": "A data-driven question system and mobile UI flow. I later reused its UI patterns in NEON://GHOST_PROTOCOL.",
         "points": [],
     },
 ]
 
 ABOUT = [
-    "I'm Mohamed Radhi Reychico, a Unity game developer from Tunisia, and I've been building games, prototypes and jam entries for more than six years.",
+    "I'm Radhi Reychico, a Unity game developer from Tunisia, and I've been building games, prototypes and jam entries for more than six years.",
     "I care most about gameplay systems and game design: the rules, the feel and the numbers behind them. Jams taught me to prototype fast and cut scope on purpose. On Tomte Town I led a team of five and kept every balancing number in data, so the design could change daily without rewrites.",
     "I'm studying game development at ISAMM. I make the music and sound for my own games, and next I want to join a professional team as a gameplay programmer or game designer.",
 ]

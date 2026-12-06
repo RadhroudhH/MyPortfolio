@@ -155,6 +155,62 @@
   527,
   931
  ],
+ "assets/media/petit-conducteur/board-dangers-1000.webp": [
+  1000,
+  645
+ ],
+ "assets/media/petit-conducteur/board-dangers-2000.webp": [
+  2000,
+  1290
+ ],
+ "assets/media/petit-conducteur/board-hero-1000.webp": [
+  1000,
+  550
+ ],
+ "assets/media/petit-conducteur/board-hero-2000.webp": [
+  2000,
+  1100
+ ],
+ "assets/media/petit-conducteur/board-menus-1000.webp": [
+  1000,
+  465
+ ],
+ "assets/media/petit-conducteur/board-menus-2000.webp": [
+  2000,
+  930
+ ],
+ "assets/media/petit-conducteur/car-1155.webp": [
+  1155,
+  860
+ ],
+ "assets/media/petit-conducteur/car-800.webp": [
+  800,
+  596
+ ],
+ "assets/media/petit-conducteur/debug-graphs-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/petit-conducteur/debug-graphs-800.webp": [
+  800,
+  450
+ ],
+ "assets/media/petit-conducteur/level-plan-1000.webp": [
+  1000,
+  778
+ ],
+ "assets/media/petit-conducteur/level-plan-2000.webp": [
+  2000,
+  1556
+ ],
+ "assets/media/petit-conducteur/traffic-light-1600.webp": [
+  1600,
+  900
+ ],
+ "assets/media/petit-conducteur/traffic-light-800.webp": [
+  800,
+  450
+ ],
  "assets/media/renomals/shot-1-1280.webp": [
   1280,
   705
@@ -250,22 +306,6 @@
  "assets/media/tomte-town/resources-800.webp": [
   800,
   533
- ],
- "assets/media/ville-tunisienne/debug-graphs-1600.webp": [
-  1600,
-  900
- ],
- "assets/media/ville-tunisienne/debug-graphs-800.webp": [
-  800,
-  450
- ],
- "assets/media/ville-tunisienne/traffic-light-1600.webp": [
-  1600,
-  900
- ],
- "assets/media/ville-tunisienne/traffic-light-800.webp": [
-  800,
-  450
  ],
  "assets/media/wear/cover-480.webp": [
   480,
