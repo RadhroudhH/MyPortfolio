@@ -333,7 +333,7 @@ CASE_STUDIES = [
             ("Designing the first level", [
                 ("p", "Level 1 (“Rules”) is a 450 × 450 m town seen from above. The suggested route runs from a start in the south-west to a finish ring in the north-east, past five traffic-light crossroads, STOP signs, pedestrian crossings and a school zone where you slow down."),
                 ("ul", [
-                    "Five danger zones are placed along the route: a child stepping out between parked cars, a right turn where a child may cross, a crossroads where a car may run the red light, a crossing where a pedestrian walks on red, and a car ahead that brakes if you follow too closely.",
+                    "Five danger zones are placed along the route: a child stepping out between parked cars, a straight road where a child may cross, a crossroads where a car may run the red light, a crossing where a pedestrian walks on red, and a car ahead that brakes if you follow too closely.",
                     "No violent scenes: every danger is a situation to recognise, never a crash to watch.",
                 ]),
             ]),
@@ -352,7 +352,7 @@ CASE_STUDIES = [
             ]),
         ],
         "gallery": {"portrait": False, "items": [
-            ("petit-conducteur/level-plan", "Level 1 plan: the suggested route, the five traffic-light crossroads, the school zone and the five danger zones (design board, in French)", "natural"),
+            ("petit-conducteur/level-plan", "Level 1 plan: the suggested route, the five traffic-light crossroads, the school zone and the five danger zones", "natural"),
             ("petit-conducteur/board-dangers", "The dangers and obstacles in the game: traffic lights, a Tunisian STOP sign, a child between parked cars, a pedestrian crossing, the ambulance and the school zone", "natural"),
             ("petit-conducteur/board-hero", "The little red car: the seatbelt mini-game before driving, and the four controls (go, brake, reverse, horn)", "natural"),
             ("petit-conducteur/board-menus", "The menus: a text-free home screen for the child and Arabic settings for the adult", "natural"),

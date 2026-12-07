@@ -46,7 +46,7 @@
             }
             return false;
         };
-        const blocked = () => root.classList.contains("intro-on") || document.querySelector("dialog[open], .site-nav.is-open");
+        const blocked = () => root.classList.contains("intro-on") || root.classList.contains("zoom-open") || document.querySelector("dialog[open], .site-nav.is-open");
         addEventListener(
             "wheel",
             (e) => {
@@ -184,24 +184,43 @@
             frames.push(img);
             return img;
         };
-        let noiseOn = true;
+        // Idle: one frame, drawn once. CSS shakes it around (compositor only, no repaint),
+        // which reads as flickering static at almost no cost. Live redraws only run once
+        // the TV is switched on, for the 2 seconds of the zoom.
+        ctx.putImageData(makeFrame(), 0, 0);
+        let noiseOn = false;
         let last = 0;
         let frame = 0;
         const noise = (t) => {
             if (!noiseOn) return;
-            if (t - last > (intro.classList.contains("is-on") ? 50 : 120)) {
+            if (t - last > 50) {
                 last = t;
                 const img = frames.length < 8 ? makeFrame() : frames[(frame = (frame + 1 + ((Math.random() * 6) | 0)) % 8)];
                 ctx.putImageData(img, 0, 0);
             }
             requestAnimationFrame(noise);
         };
-        requestAnimationFrame(noise);
+        const startNoise = () => {
+            if (noiseOn) return;
+            noiseOn = true;
+            clearInterval(idleTimer);
+            canvas.style.transform = "";
+            requestAnimationFrame(noise);
+        };
+        // Idle TV: jump the static around and blink "Press start" ~7 times a second.
+        // A timer only produces a frame when something changes; a CSS animation ticks every frame.
+        const title = intro.querySelector(".tv-title");
+        let tick = 0;
+        const idleTimer = setInterval(() => {
+            canvas.style.transform = `translate(${((Math.random() * 6) | 0) - 3}%, ${((Math.random() * 6) | 0) - 3}%)`;
+            if (++tick % 6 === 0) title.classList.toggle("is-dim");
+        }, 140);
 
         let finished = false;
         const finish = () => {
             if (finished) return;
             finished = true;
+            clearInterval(idleTimer);
             try {
                 sessionStorage.setItem("rmg-intro", "1");
             } catch (_) {}
@@ -240,6 +259,7 @@
         const powerOn = () => {
             if (intro.classList.contains("is-on")) return;
             intro.classList.add("is-on");
+            startNoise();
             setTimeout(zoomIn, 520);
         };
         screen.addEventListener("click", powerOn);
@@ -289,14 +309,22 @@
         const ripples = []; // {x, y, age, a}
         let running = false;
         let last = 0;
+        let baseStroke = "rgba(255,255,255,0.055)";
 
         const resize = () => {
             const r = gridEl.getBoundingClientRect();
-            dpr = Math.min(2, devicePixelRatio || 1);
+            // Faint 1px lines don't need high-DPI pixels; 1x keeps the canvas small and cheap to redraw.
+            dpr = 1;
             w = r.width;
             h = r.height;
             canvas.width = Math.round(w * dpr);
             canvas.height = Math.round(h * dpr);
+            // The grid fades out toward the bottom: done in the line colour, not with a CSS mask
+            // (a mask makes the browser re-composite the whole hero on every frame).
+            baseStroke = ctx.createLinearGradient(0, 0, 0, h);
+            baseStroke.addColorStop(0, "rgba(255,255,255,0.055)");
+            baseStroke.addColorStop(0.4, "rgba(255,255,255,0.055)");
+            baseStroke.addColorStop(0.96, "rgba(255,255,255,0)");
             draw();
         };
 
@@ -335,7 +363,7 @@
                 }
             }
             ctx.lineWidth = 1;
-            ctx.strokeStyle = "rgba(255,255,255,0.055)";
+            ctx.strokeStyle = baseStroke;
             ctx.stroke(lines);
 
             const glow = Math.min(0.9, 0.5 * hover + 0.3 * Math.max(0, amp));
@@ -345,13 +373,19 @@
                 shade.addColorStop(0, `rgba(0,0,0,${0.35 * Math.max(0, amp)})`);
                 shade.addColorStop(1, "rgba(0,0,0,0)");
                 ctx.fillStyle = shade;
-                ctx.fillRect(0, 0, w, h);
+                const R = SIGMA * 1.6; // paint only where the shadow is, not the whole canvas
+                ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
                 // Light: mint lines around the cursor (same path, radial stroke)
                 const light = ctx.createRadialGradient(cx, cy, 0, cx, cy, 240);
                 light.addColorStop(0, `rgba(0,229,160,${glow})`);
                 light.addColorStop(1, "rgba(0,229,160,0)");
                 ctx.strokeStyle = light;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, 240, 0, Math.PI * 2); // the glow is transparent past 240px: don't paint it there
+                ctx.clip();
                 ctx.stroke(lines);
+                ctx.restore();
                 // The cell under the cursor, warped with everything else
                 const i = Math.floor((cx + 1) / CELL) * CELL - 1;
                 const j = Math.floor((cy + 1) / CELL) * CELL - 1;
@@ -379,7 +413,12 @@
         };
 
         const tick = (t) => {
-            const dt = Math.min(0.033, (t - (last || t)) / 1000);
+            // 30 fps is plenty for a dent that already trails the cursor, and halves the drawing work.
+            if (last && t - last < 30) {
+                requestAnimationFrame(tick);
+                return;
+            }
+            const dt = Math.min(0.05, (t - (last || t)) / 1000);
             last = t;
             const follow = 1 - Math.exp(-dt / 0.09); // the dent trails the pointer: weight
             cx += (tx - cx) * follow;
@@ -490,5 +529,207 @@
             { threshold: 0.35 },
         );
         loops.forEach((v) => io.observe(v));
+    }
+
+    /* ── Zoom viewer (same logic as the Amen DVD site) ──
+       Click a picture or video: it grows from where it sits into a centred viewer.
+       Click it: zoom to its real resolution (2x to 4x) and move the pointer to look around.
+       The pointer maps to the picture with a margin, so its edges are reachable before the
+       cursor hits the screen edge. Click again: zoom out. Background, Esc or Close: back to its spot. */
+    const EDGE = 0.15; // fraction of the screen on each side that already shows the picture's edge
+    const targets = [];
+    document.querySelectorAll(".frame").forEach((frame) => {
+        if (frame.closest(".work-card") || frame.classList.contains("loop-diagram")) return;
+        const media = frame.querySelector(":scope > img, :scope > video");
+        if (!media) return;
+        const link = frame.closest("a"); // gallery images link to their full-size file
+        const trigger = link || frame;
+        if (!link) {
+            frame.tabIndex = 0;
+            frame.setAttribute("role", "button");
+            frame.setAttribute("aria-label", "Enlarge: " + (media.alt || media.getAttribute("aria-label") || "image"));
+        }
+        frame.classList.add("is-zoomable");
+        targets.push({ trigger, frame, media, full: link ? link.href : null });
+    });
+
+    if (targets.length) {
+        const box = document.createElement("div");
+        box.className = "zoom";
+        box.setAttribute("role", "dialog");
+        box.setAttribute("aria-modal", "true");
+        box.setAttribute("aria-label", "Media viewer");
+        box.innerHTML =
+            '<div class="zoom-stage"></div>' +
+            '<button class="zoom-close btn btn-secondary" type="button">Close <span aria-hidden="true">×</span></button>' +
+            '<p class="zoom-hint">Click to zoom in, move to look around. Esc to close.</p>';
+        document.body.appendChild(box);
+        const stage = box.querySelector(".zoom-stage");
+        const closeBtn = box.querySelector(".zoom-close");
+        let current = null; // {frame, media, el}
+        let zoomed = false;
+        let opener = null;
+
+        const fitRect = (ratio) => {
+            const pad = innerWidth < 600 ? 16 : 48;
+            const maxW = innerWidth - pad * 2;
+            const maxH = innerHeight - pad * 2 - 56; // room for the hint and close button
+            let w = maxW;
+            let h = w / ratio;
+            if (h > maxH) {
+                h = maxH;
+                w = h * ratio;
+            }
+            return { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
+        };
+        const place = (r) => Object.assign(stage.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+        // FLIP: the stage sits at its final spot; a transform makes it start from the page element.
+        const fromRect = (src, dst) =>
+            `translate(${src.left - dst.left}px, ${src.top - dst.top}px) scale(${src.width / dst.width}, ${src.height / dst.height})`;
+
+        const largestSrc = (img) => {
+            const set = (img.getAttribute("srcset") || "").split(",").map((s) => s.trim().split(/\s+/));
+            const best = set.filter((p) => p[1]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
+            return best ? new URL(best[0], location.href).href : img.currentSrc || img.src;
+        };
+
+        // Zoomed: the picture is scaled by k and slid so it always covers the screen. The pointer's
+        // position (with an EDGE margin) says which part is shown: left margin = picture's left edge, etc.
+        let k = 1;
+        let fx = 0.5;
+        let fy = 0.5;
+        const pan = (x, y) => {
+            if (!current) return;
+            fx = Math.min(1, Math.max(0, (x / innerWidth - EDGE) / (1 - 2 * EDGE)));
+            fy = Math.min(1, Math.max(0, (y / innerHeight - EDGE) / (1 - 2 * EDGE)));
+            if (zoomed) applyZoom();
+        };
+        const applyZoom = () => {
+            const s = stage.getBoundingClientRect();
+            const w = s.width * k;
+            const h = s.height * k;
+            const left = w > innerWidth ? fx * (innerWidth - w) : (innerWidth - w) / 2;
+            const top = h > innerHeight ? fy * (innerHeight - h) : (innerHeight - h) / 2;
+            current.el.style.transform = `translate(${left - s.left}px, ${top - s.top}px) scale(${k})`;
+        };
+        const zoomIn = (x, y) => {
+            const el = current.el;
+            const natural = el.naturalWidth || el.videoWidth || 0;
+            k = Math.min(4, Math.max(2, natural / stage.clientWidth || 2.5));
+            zoomed = true;
+            box.classList.add("is-zoomed");
+            pan(x, y);
+            applyZoom();
+            setTimeout(() => zoomed && box.classList.add("is-panning"), 300); // after the zoom-in, follow the pointer tightly
+        };
+        const zoomOut = () => {
+            zoomed = false;
+            box.classList.remove("is-zoomed", "is-panning");
+            if (current) current.el.style.transform = "";
+        };
+
+        const open = (t) => {
+            opener = document.activeElement;
+            const src = t.frame.getBoundingClientRect();
+            const isVideo = t.media.tagName === "VIDEO";
+            const el = document.createElement(isVideo ? "video" : "img");
+            if (isVideo) {
+                Object.assign(el, { muted: true, loop: true, playsInline: true, autoplay: true, poster: t.media.poster });
+                el.src = t.media.currentSrc || t.media.querySelector("source").src;
+                el.currentTime = t.media.currentTime || 0;
+                el.setAttribute("aria-label", t.media.getAttribute("aria-label") || "Gameplay video");
+            } else {
+                el.src = t.media.currentSrc || t.media.src; // already loaded: shows instantly
+                el.alt = t.media.alt;
+                const hi = t.full || largestSrc(t.media);
+                if (hi && hi !== el.src) {
+                    const pre = new Image();
+                    pre.onload = () => current && current.el === el && (el.src = hi);
+                    pre.src = hi;
+                }
+            }
+            stage.replaceChildren(el);
+            current = { ...t, el };
+            const ratio = (t.media.naturalWidth || t.media.videoWidth || src.width) / (t.media.naturalHeight || t.media.videoHeight || src.height);
+            const dst = fitRect(ratio);
+            place(dst);
+            stage.style.transition = "none";
+            stage.style.transform = fromRect(src, dst);
+            root.classList.add("zoom-open");
+            box.classList.add("is-open");
+            stage.getBoundingClientRect(); // commit the start position before animating
+            stage.style.transition = "";
+            stage.style.transform = "";
+            closeBtn.focus({ preventScroll: true });
+        };
+
+        const close = () => {
+            if (!current) return;
+            zoomOut();
+            const src = current.frame.getBoundingClientRect();
+            const onScreen = src.bottom > 0 && src.top < innerHeight;
+            if (onScreen) stage.style.transform = fromRect(src, stage.getBoundingClientRect());
+            box.classList.remove("is-open");
+            root.classList.remove("zoom-open");
+            const done = current;
+            current = null;
+            setTimeout(() => {
+                if (!current) {
+                    stage.replaceChildren();
+                    stage.style.transform = "";
+                }
+            }, 400);
+            if (opener && opener !== document.body) opener.focus({ preventScroll: true });
+            return done;
+        };
+
+        for (const t of targets) {
+            t.trigger.addEventListener("click", (e) => {
+                if (e.target.closest(".video-toggle") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                open(t);
+            });
+            if (t.trigger === t.frame) {
+                t.frame.addEventListener("keydown", (e) => {
+                    if ((e.key === "Enter" || e.key === " ") && !e.target.closest(".video-toggle")) {
+                        e.preventDefault();
+                        open(t);
+                    }
+                });
+            }
+        }
+        stage.addEventListener("click", (e) => {
+            e.stopPropagation();
+            zoomed ? zoomOut() : zoomIn(e.clientX, e.clientY);
+        });
+        box.addEventListener("click", (e) => {
+            if (e.target === box) close();
+        });
+        closeBtn.addEventListener("click", close);
+        box.addEventListener("pointermove", (e) => zoomed && pan(e.clientX, e.clientY));
+        box.addEventListener(
+            "touchmove",
+            (e) => {
+                if (!zoomed) return;
+                e.preventDefault();
+                pan(e.touches[0].clientX, e.touches[0].clientY);
+            },
+            { passive: false },
+        );
+        document.addEventListener("keydown", (e) => {
+            if (!current) return;
+            if (e.key === "Escape") {
+                e.preventDefault();
+                close();
+            } else if (e.key === "Tab") {
+                e.preventDefault(); // keep focus inside the viewer
+                closeBtn.focus();
+            }
+        });
+        addEventListener("resize", () => {
+            if (!current) return;
+            const el = current.el;
+            place(fitRect((el.naturalWidth || el.videoWidth || 16) / (el.naturalHeight || el.videoHeight || 9)));
+        });
     }
 })();
