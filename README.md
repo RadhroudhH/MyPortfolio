@@ -45,9 +45,9 @@ Its markup is `INTRO` in `tools/build.py`. Its styles are at the end of `site.cs
 
 ## Hosting
 
-`SITE_URL` in `tools/content.py` is set to `https://radhroudhh.github.io/MyPortfolio/` (GitHub Pages: Settings → Pages → deploy from `main`, root folder). If you use a custom domain, change it and rebuild. Canonical URLs, Open Graph tags, the sitemap and the 404 page depend on it.
+The site is hosted on **Vercel** at https://radhireychico.vercel.app/. Vercel builds every push: `main` goes to production, other branches get preview links. `SITE_URL` in `tools/content.py` must match the live address; canonical URLs, Open Graph tags, the sitemap and the 404 page depend on it. Change it and rebuild if you add a custom domain.
 
-To preview locally the same way GitHub Pages serves it, run this from the folder *above* the repo and open http://127.0.0.1:8765/MyPortfolio/:
+To preview locally, run this from the folder *above* the repo and open http://127.0.0.1:8765/MyPortfolio/ (the 404 page only works on the live site):
 
 ```
 python -m http.server 8765

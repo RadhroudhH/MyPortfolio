@@ -8,7 +8,7 @@ Rules for this file (from the portfolio brief):
 Media keys point at assets/media/<key>-<width>.webp (images) or <key>.mp4 (videos).
 """
 
-SITE_URL = "https://radhroudhh.github.io/MyPortfolio/"  # change if the site moves to a custom domain
+SITE_URL = "https://radhireychico.vercel.app/"  # hosted on Vercel (deploys from main); change if the domain changes
 
 PERSON = {
     "name": "Radhi Reychico",
@@ -17,7 +17,7 @@ PERSON = {
     "email": "radhireych6@gmail.com",
     "cv": "Radhi_Reychico_CV.pdf",
     "links": [
-        ("itch.io", "https://radhroudh.itch.io/"),
+        ("itch.io", "https://radhmakesgames.itch.io/"),
         ("GitHub", "https://github.com/RadhroudhH"),
         ("LinkedIn", "https://www.linkedin.com/in/mohamed-radhi-reychico-3698203a0/"),
         ("X", "https://x.com/RadhMakesGames"),
@@ -43,7 +43,7 @@ CASE_STUDIES = [
             ("My role", "Design, programming, enemy AI, UI, audio integration, balancing"),
             ("Status", "Active development. Version 1 is on itch.io for player feedback."),
         ],
-        "links": [("Play on itch.io", "https://radhroudh.itch.io/neonghost-protocol")],
+        "links": [("Play on itch.io", "https://radhmakesgames.itch.io/neonghost-protocol")],
         "feature_video": ("neon-ghost-protocol/loop-portrait", "NEON://GHOST_PROTOCOL gameplay"),  # homepage feature
         "head_video": ("neon-ghost-protocol/loop-wide", "NEON://GHOST_PROTOCOL gameplay",
                        "Gameplay: a hacked turret gets repaired, then a boss wave hits the grid."),
@@ -176,7 +176,7 @@ CASE_STUDIES = [
             ("My role", "Programming, gameplay, level design, audio, original music"),
             ("Status", "Jam demo published on itch.io"),
         ],
-        "links": [("Play on itch.io", "https://radhroudh.itch.io/counts-down")],
+        "links": [("Play on itch.io", "https://radhmakesgames.itch.io/counts-down")],
         "hero": {"type": "image", "image": "counts-down/shot-1", "alt": "Count's Down: a horde of skeletons charges the player while the revolver shows six shots left"},
         "cover": ("counts-down/shot-4", "Count's Down: the final wave, a boss fight against The Count in a red-lit hall"),
         "sections": [

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Count&#x27;s Down: case study by Radhi Reychico</title>
 <meta name="description" content="A roguelike FPS where your gun counts down from nine, and so does everything you kill. GMTK Game Jam 2026, Solo.">
-<link rel="canonical" href="https://radhroudhh.github.io/MyPortfolio/projects/counts-down/">
+<link rel="canonical" href="https://radhireychico.vercel.app/projects/counts-down/">
 <meta name="theme-color" content="#0a0c10">
 <meta name="author" content="Radhi Reychico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RadhMakesGames">
 <meta property="og:title" content="Count&#x27;s Down: case study by Radhi Reychico">
 <meta property="og:description" content="A roguelike FPS where your gun counts down from nine, and so does everything you kill. GMTK Game Jam 2026, Solo.">
-<meta property="og:url" content="https://radhroudhh.github.io/MyPortfolio/projects/counts-down/">
-<meta property="og:image" content="https://radhroudhh.github.io/MyPortfolio/assets/og/counts-down.jpg">
+<meta property="og:url" content="https://radhireychico.vercel.app/projects/counts-down/">
+<meta property="og:image" content="https://radhireychico.vercel.app/assets/og/counts-down.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <script>(()=>{const els=()=>document.querySelectorAll('[data-vt]'),seen=e=>{const r=e.getBoundingClientRect(),v=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return v>Math.min(r.height,innerHeight)*.3},reset=()=>els().forEach(e=>e.style.viewTransitionName='cover-'+e.dataset.vt);addEventListener('pageswap',ev=>{if(!ev.viewTransition)return;const to=(ev.activation&&ev.activation.entry&&ev.activation.entry.url)||'';els().forEach(e=>{const tied=to.includes('/projects/'+e.dataset.vt+'/')||!to.includes('/projects/');if(!tied||!seen(e))e.style.viewTransitionName='none'})});addEventListener('pagereveal',ev=>{reset();if(ev.viewTransition)els().forEach(e=>{if(!seen(e))e.style.viewTransitionName='none'})})})()</script>
 <script defer src="../../assets/js/site.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Count's Down", "description": "A roguelike FPS where your gun counts down from nine, and so does everything you kill.", "genre": "Roguelike first-person shooter", "gamePlatform": "PC (Windows)", "url": "https://radhroudhh.github.io/MyPortfolio/projects/counts-down/", "author": {"@type": "Person", "name": "Radhi Reychico", "url": "https://radhroudhh.github.io/MyPortfolio/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Count's Down", "description": "A roguelike FPS where your gun counts down from nine, and so does everything you kill.", "genre": "Roguelike first-person shooter", "gamePlatform": "PC (Windows)", "url": "https://radhireychico.vercel.app/projects/counts-down/", "author": {"@type": "Person", "name": "Radhi Reychico", "url": "https://radhireychico.vercel.app/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
 <div class="cs-layout">
 <aside class="cs-aside" aria-label="Project facts">
 <dl class="specs"><div><dt class="label">Genre</dt><dd>Roguelike first-person shooter</dd></div><div><dt class="label">Platform</dt><dd>PC (Windows)</dd></div><div><dt class="label">Engine</dt><dd>Unity 6, URP, C#</dd></div><div><dt class="label">Tech</dt><dd>ScriptableObject bullet rules, DOTween, Mixamo animations</dd></div><div><dt class="label">Event</dt><dd>GMTK Game Jam 2026, theme “Countdown”</dd></div><div><dt class="label">Team</dt><dd>Solo</dd></div><div><dt class="label">My role</dt><dd>Programming, gameplay, level design, audio, original music</dd></div><div><dt class="label">Status</dt><dd>Jam demo published on itch.io</dd></div></dl>
-<a class="btn btn-primary" href="https://radhroudh.itch.io/counts-down" target="_blank" rel="noopener">Play on itch.io <span class="arrow" aria-hidden="true">↗</span></a>
+<a class="btn btn-primary" href="https://radhmakesgames.itch.io/counts-down" target="_blank" rel="noopener">Play on itch.io <span class="arrow" aria-hidden="true">↗</span></a>
 </aside>
 <div class="cs-body">
 <section aria-labelledby="s0"><h2 class="h3" id="s0">The game</h2><div class="blocks"><p class="prose">Your revolver's chamber counts from nine down to one and reloads at zero, and the vampires you hunt count down with it. Survive each wave, then pick a new chamber rule before the next one.</p><ul class="bullets"><li><strong>Controls:</strong> WASD to move, mouse to aim, left click to fire. Bunny hopping works.</li><li><strong>Seeds:</strong> throw them to freeze enemies mid-count, the boss included.</li><li><strong>Chamber rules:</strong> a draft between waves changes how your bullets behave.</li></ul></div></section><section aria-labelledby="s1"><h2 class="h3" id="s1">The objective</h2><div class="blocks"><p class="prose">Make one original mechanic out of the theme “Countdown” and build a complete run around it, alone, within the jam deadline. It was also my first boss fight.</p></div></section><section aria-labelledby="s2"><h2 class="h3" id="s2">What I built</h2><div class="blocks"><ul class="bullets"><li>The nine-chamber revolver and its rule-based bullets, with each rule stored as data.</li><li>Wave survival leading into a boss fight with telegraphed indicator attacks, inspired by Megabonk's bullet-hell feel.</li><li>Fast, momentum-based movement with bunny hopping.</li><li>The arena, the audio and the soundtrack, composed during the jam.</li></ul></div></section><section aria-labelledby="s3"><h2 class="h3" id="s3">Challenges and how I solved them</h2><div class="blocks"><div class="points"><div class="problem"><p><span class="label">Problem</span>Building the map and getting the overall feel (atmosphere and pacing) right was the hardest part.</p><p><span class="label">What I did</span>I leaned on a low-framerate animation style, which gave the game much of its character, and spent the time I had on the atmosphere and pacing of a single arena.</p></div></div></div></section><section aria-labelledby="s4"><h2 class="h3" id="s4">What&#x27;s next</h2><div class="blocks"><p class="prose">Count's Down grew into my end-of-studies project, <strong>Nine To None</strong>: a samurai hunts a vampire who buys people's mastery. Post-jam work so far: more air control, a held slide you can fire backward from, and a reload-dash. When the revolver is empty you slash-dash through enemies to reload it, with a moment of slow motion.</p></div></section>
@@ -75,7 +75,7 @@
 </main><footer class="site-footer">
 <div class="wrap footer-inner">
 <p class="footer-id small muted"><span>© 2026 Radhi Reychico</span><a class="tlink" href="mailto:radhireych6@gmail.com">radhireych6@gmail.com</a></p>
-<div class="footer-links"><a class="tlink" href="https://radhroudh.itch.io/" rel="me noopener" target="_blank">itch.io <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://github.com/RadhroudhH" rel="me noopener" target="_blank">GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://www.linkedin.com/in/mohamed-radhi-reychico-3698203a0/" rel="me noopener" target="_blank">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://x.com/RadhMakesGames" rel="me noopener" target="_blank">X <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="../../Radhi_Reychico_CV.pdf">CV (PDF)</a></div>
+<div class="footer-links"><a class="tlink" href="https://radhmakesgames.itch.io/" rel="me noopener" target="_blank">itch.io <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://github.com/RadhroudhH" rel="me noopener" target="_blank">GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://www.linkedin.com/in/mohamed-radhi-reychico-3698203a0/" rel="me noopener" target="_blank">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="https://x.com/RadhMakesGames" rel="me noopener" target="_blank">X <span class="arrow" aria-hidden="true">↗</span></a><a class="tlink" href="../../Radhi_Reychico_CV.pdf">CV (PDF)</a></div>
 </div>
 </footer>
 </body>
