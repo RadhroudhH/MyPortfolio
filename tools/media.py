@@ -67,11 +67,12 @@ IMAGES = [
 VIDEOS = [
     ("neon-ghost-protocol", "loop-wide", IMG / "NGP/ngp_playthrough_1000x750.gif", 0, 7.5, "1000:750", 27),
     ("neon-ghost-protocol", "loop-portrait", D / "Video/montage/NGP/NPG GAMEPLAY SHORT.mp4", 18, 14, "540:960", 29),
+    ("petit-conducteur", "loop", D / "School/FAC/Actual 9raya/Ajlani/Ajlani/ONSR-Jeu-Routiere/docs/Presentation/Gameplay_45s.mp4", 3, 24, "960:466", 28),
     ("bubble-trouble", "loop", GAMEDEV / "Game Jams/GGJ Bubble Trouble/useful/Bubble Trouble.mov", 4, 18, "1280:720", 30),
 ]
 
 # Sources with baked-in letterbox bars: crop to the picture (16:9 from the centre).
-CROP = {"Bubble Trouble.mov": "crop=3300:1856:270:152,"}
+CROP = {"Bubble Trouble.mov": "crop=3300:1856:270:152,", "Gameplay_45s.mp4": "crop=1280:620:0:50,"}
 
 # Stills pulled from videos: (project, name, source, time s, width)
 STILLS = [

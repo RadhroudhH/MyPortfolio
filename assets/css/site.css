@@ -504,6 +504,10 @@ button {
 .ratio-9x16 {
     aspect-ratio: 9 / 16;
 }
+/* Petit Conducteur's gameplay capture: the full 1280x620 picture, so no on-screen controls are cropped */
+.ratio-game-wide {
+    aspect-ratio: 1280 / 620;
+}
 .caption {
     margin-top: var(--space-3);
     font-size: var(--text-sm);

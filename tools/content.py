@@ -303,7 +303,10 @@ CASE_STUDIES = [
             ("Status", "In development. Working Android test build."),
         ],
         "links": [],
-        "hero": {"type": "image"},
+        "head_video": ("petit-conducteur/loop", "Petit Conducteur gameplay",
+                       "Gameplay: the seatbelt mini-game, stopping at red lights, then driving into traffic through the Tunisian town.",
+                       "ratio-game-wide"),
+        "hero": {"type": "none"},
         "cover": ("petit-conducteur/car", "Petit Conducteur: the player's little red car driving through a white and blue Tunisian street"),
         "sections": [
             ("The game", [

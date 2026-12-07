@@ -255,8 +255,9 @@
     }
 
     /* ── Hero grid: a weighted cursor dents the grid into depth ──
-       Hover: a soft dent with a slight vortex twist that trails the cursor (it has weight).
-       Press: the dent sinks deeper. Release: it springs back, overshoots and ripples outward.
+       Hover: a soft pressure dent that trails the cursor (it has weight): the grid sinks
+       straight toward the pressure point, no twist. Press: it sinks deeper.
+       Release: it springs back with a slight overshoot and a gentle ripple.
        Drawn on a canvas; the CSS grid underneath is the fallback without JavaScript. */
     const gridEl = document.querySelector(".hero-bg");
     const canvas = gridEl && document.createElement("canvas");
@@ -270,8 +271,7 @@
         const CELL = 64; // matches the CSS grid
         const STEP = 16; // line sampling, px
         const SIGMA = 150; // dent radius
-        const PULL = 0.3; // how far points sink toward the dent centre
-        const TWIST = 0.5; // vortex rotation at full depth (rad)
+        const PULL = 0.34; // how far points sink toward the pressure point
         const K = 170; // spring stiffness
         const DAMP = 11; // spring damping (under-damped: it jiggles)
         let w = 0;
@@ -310,14 +310,12 @@
                 const front = rp.age * 620;
                 if (r < front) {
                     const behind = front - r;
-                    z += rp.a * Math.exp(-rp.age * 2.4) * Math.sin(behind * 0.045) * Math.exp(-behind / 240);
+                    z += rp.a * Math.exp(-rp.age * 3.2) * Math.sin(behind * 0.045) * Math.exp(-behind / 200);
                 }
             }
+            // Pressure: every point moves straight toward the centre in proportion to its depth.
             const s = 1 - PULL * z;
-            const a = TWIST * z;
-            const cos = Math.cos(a);
-            const sin = Math.sin(a);
-            return [cx + (dx * cos - dy * sin) * s, cy + (dx * sin + dy * cos) * s];
+            return [cx + dx * s, cy + dy * s];
         };
 
         const draw = () => {
@@ -442,7 +440,7 @@
         const release = () => {
             if (!pressed) return;
             pressed = false;
-            ripples.push({ x: cx, y: cy, age: 0, a: 0.25 + 0.45 * Math.max(0, amp) });
+            ripples.push({ x: cx, y: cy, age: 0, a: 0.08 + 0.17 * Math.max(0, amp) });
             wake();
         };
         addEventListener("pointerup", release);

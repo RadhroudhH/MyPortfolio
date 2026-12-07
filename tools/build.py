@@ -434,12 +434,14 @@ def page_case(p, idx):
     h = p["hero"]
     head_media, head_links = "", ""
     if p.get("head_video"):
-        hv_key, hv_label, hv_caption = p["head_video"]
-        head_media = (f'<figure class="cs-head-media">{video(hv_key, hv_label, pre, "ratio-4x3", eager=True, vt="cover-" + slug)}'
+        hv_key, hv_label, hv_caption, *hv_ratio = p["head_video"]
+        head_media = (f'<figure class="cs-head-media">{video(hv_key, hv_label, pre, hv_ratio[0] if hv_ratio else "ratio-4x3", eager=True, vt="cover-" + slug)}'
                       f'<figcaption class="caption">{e(hv_caption)}</figcaption></figure>')
         head_links = '<div class="btn-row">' + "".join(
             f'<a class="btn btn-primary" href="{u}" target="_blank" rel="noopener">{e(tx)} {OUT_ARROW}</a>' for tx, u in p["links"]) + "</div>"
-    if h["type"] == "portrait":
+    if h["type"] == "none":
+        hero = ""
+    elif h["type"] == "portrait":
         vid = video(h["video"], h["video_label"], pre, "ratio-9x16", eager=True) if h.get("video") else ""
         hero = (f'<div class="cs-hero is-portrait">{vid}'
                 + "".join(f'<div class="frame ratio-9x16">{img(k, a, pre, "(min-width: 700px) 30vw, 48vw", eager=True)}</div>' for k, a in h["images"])
